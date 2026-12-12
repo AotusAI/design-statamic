@@ -1,0 +1,18 @@
+{
+  "adapter": "statamic",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "nav",
+          "expect": "resources/views/partials/nav.antlers.html:1"
+        },
+        {
+          "id": "title",
+          "expect": "resources/views/home.antlers.html:2"
+        }
+      ]
+    }
+  ]
+}

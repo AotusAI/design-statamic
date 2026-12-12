@@ -1,0 +1,119 @@
+{
+  "id": "statamic",
+  "name": "Statamic (Antlers or Blade)",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "laravel",
+    "html-tailwind"
+  ],
+  "description": "Statamic sites on Laravel, with Antlers or Blade views.",
+  "detect": {
+    "files": [
+      "please",
+      "content/collections/**",
+      "resources/views/**/*.antlers.html"
+    ],
+    "composer": [
+      "statamic/cms"
+    ],
+    "requireFiles": [
+      "artisan"
+    ],
+    "weights": {
+      "file": 0.25,
+      "dep": 0.7
+    }
+  },
+  "devServer": {
+    "command": "php artisan serve",
+    "url": "http://127.0.0.1:8000",
+    "timeoutSec": 90,
+    "alternatives": [
+      {
+        "when": ".ddev/config.yaml",
+        "command": "ddev start",
+        "url": "http://localhost"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "aotus-src"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "resources/views/partials/**/*.{antlers.html,blade.php}",
+      "resources/views/components/**/*.blade.php"
+    ],
+    "exclude": [],
+    "kind": "statamic-partial"
+  },
+  "styling": [
+    {
+      "glob": "*.antlers.html",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.blade.php",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "resources/css/site.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "laravel-aotus-source",
+      "description": "Service provider that starts each rendered Blade view with <!-- aotus-src: path:1:1 -->.",
+      "files": [
+        "AotusSourceServiceProvider.php"
+      ],
+      "install": "laravel-provider",
+      "devGuard": "app()->environment(\"local\") and config(\"app.debug\")"
+    }
+  ],
+  "stripCheck": {
+    "build": [],
+    "outputGlobs": [
+      "storage/framework/views/*.php",
+      "public/build/**/*.js",
+      "storage/app/static/**/*.html"
+    ]
+  },
+  "promote": {
+    "routeFile": "resources/views/{kebab}.antlers.html",
+    "indexFile": "resources/views/home.antlers.html",
+    "componentFile": "resources/views/partials/{kebab}.antlers.html",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "public/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "resources/css/fonts.css",
+    "motion": "css",
+    "rules": "Write Antlers templates that use the existing layout. Add a route with Route::statamic() in routes/web.php, or point an entry blueprint template at the view. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "vendor/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "node_modules/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "content/**",
+      "message": "Statamic content: edit it in the Control Panel."
+    }
+  ],
+  "editRulesFile": "skills/statamic-design/SKILL.md"
+}
