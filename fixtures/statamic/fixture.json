@@ -14,5 +14,20 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "artisan": "#!/usr/bin/env php\n<?php\n",
+    "composer.json": "{\n  \"name\": \"acme/site\",\n  \"require\": {\n    \"laravel/framework\": \"^11.0\",\n    \"statamic/cms\": \"^5.0\"\n  }\n}\n",
+    "content/collections/pages/home.md": "---\ntitle: Home\n---\n",
+    "please": "#!/usr/bin/env php\n<?php\n",
+    "resources/views/home.antlers.html": "<section>\n  <h1 class=\"hero\">Statamic home</h1>\n</section>\n",
+    "resources/views/layout.antlers.html": "<body>\n  {{ template_content }}\n</body>\n",
+    "resources/views/partials/nav.antlers.html": "<nav class=\"nav\">Primary menu</nav>\n"
+  },
+  "production": {
+    "public/build/assets/app.js": "console.log(\"site\");\n"
+  },
+  "rendered": {
+    "index.html": "<body><!-- aotus-src: resources/views/partials/nav.antlers.html:1:1 --><nav id=\"nav\" class=\"nav\">Primary menu</nav><!-- aotus-src: resources/views/home.antlers.html:2:3 --><h1 id=\"title\" class=\"hero\">Statamic home</h1></body>\n"
+  }
 }
